@@ -1,7 +1,7 @@
 /* Mi Gimnasio PWA — shell cache versioned; user data is never stored in Cache Storage. */
 "use strict";
 const CACHE_PREFIX = "mi-gimnasio-shell-";
-const CACHE_NAME = CACHE_PREFIX + "v1.0.0";
+const CACHE_NAME = CACHE_PREFIX + "v1.0.1";
 const BASE = self.registration.scope;
 const SHELL = [
   new URL("./index.html", BASE).href,

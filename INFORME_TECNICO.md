@@ -182,3 +182,10 @@ La aplicación guarda los datos en el almacenamiento local del navegador/disposi
 La entrega incluye una PWA estructuralmente completa (HTML, manifest, iconos, Service Worker, caché offline del shell y cabeceras para Netlify) y corrige problemas concretos detectados en el almacenamiento y la doble gestión del temporizador. Las comprobaciones estáticas y de entrega HTTP son satisfactorias.
 
 No debe etiquetarse aún como “probada en Android” o “certificada para producción”: falta validación real de navegador, instalación, offline, accesibilidad, rendimiento y ciclo de vida Android. El siguiente paso técnico es desplegarla en HTTPS y completar esa matriz de pruebas con un dispositivo real.
+
+
+## Ajuste visual solicitado — 10/12/2026
+
+- Se han eliminado los avisos emergentes verdes al activar o desactivar el aviso del temporizador. La preferencia y la función de sonido/vibración se mantienen.
+- Se ha eliminado el aviso emergente inferior «Serie completada». La serie sigue marcándose como completada y se conserva la vibración breve del dispositivo cuando está disponible.
+- Se ha incrementado la versión de caché del service worker a `v1.0.1` para que los dispositivos descarguen esta actualización.

@@ -203,7 +203,7 @@ button:active,.btn:active{transform:scale(.98)}
 .chart-tooltip{position:fixed;z-index:90;pointer-events:none;background:#0b1220;color:#fff;border:1px solid #40557c;border-radius:10px;padding:7px 9px;font-size:11px;box-shadow:0 10px 25px #0005;opacity:0;transform:translateY(5px);transition:opacity .15s,transform .15s;white-space:nowrap}
 .chart-tooltip.show{opacity:1;transform:none}
 .chart-hit{cursor:crosshair}
-.set-confirm{position:fixed;z-index:95;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,10px) scale(.96);background:#173b31;color:#c7f7d9;border:1px solid #2c7a5a;border-radius:999px;padding:9px 14px;font-weight:800;font-size:12px;opacity:0;pointer-events:none;transition:.22s}.set-confirm.show{opacity:1;transform:translate(-50%,0) scale(1)}
+
 @media(max-width:520px){.tabs{display:flex;overflow-x:auto;justify-content:flex-start;gap:6px;padding:7px 9px calc(7px + env(safe-area-inset-bottom));touch-action:pan-x}.tabs .tab{flex:0 0 76px;min-height:54px}.tab span{font-size:10px}.header-tools{gap:5px}.settings-trigger{width:40px;height:40px;padding:0;display:grid;place-items:center}.save-status{display:none}}
 
 </style>
@@ -699,7 +699,7 @@ Curl de bíceps"></textarea></div></div>
  </section>
 </main>
 <div id="firstRun" class="hidden" aria-modal="true" role="dialog" aria-labelledby="firstRunTitle"><div class="sheet"><div class="first-icon"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><div class="eyebrow">Bienvenido a Mi gimnasio</div><h2 id="firstRunTitle">Tu primer entrenamiento empieza aquí</h2><p class="first-run-copy">Registra tus ejercicios, series y pesos. Todo se guarda en este dispositivo para que puedas ver tu evolución después.</p><div class="first-run-actions"><button id="startFirstWorkout" class="btn" type="button">Empezar entrenamiento</button><button id="skipFirstRun" class="btn secondary" type="button">Ahora no</button></div></div></div>
-<div id="chartTooltip" class="chart-tooltip"></div><div id="setConfirm" class="set-confirm">✓ Serie completada</div>
+<div id="chartTooltip" class="chart-tooltip"></div>
 <div id="rest" role="timer" aria-label="Temporizador de descanso"><span class="tiny">⏱</span><button class="btn secondary sm" data-s="60" type="button">1:00</button><button class="btn secondary sm" data-s="90" type="button">1:30</button><button class="btn secondary sm" data-s="120" type="button">2:00</button><span class="t" id="restTime">Descanso</span><button class="btn secondary sm hidden" id="restStop" type="button" aria-label="Parar">✕</button><button class="btn secondary sm" id="restNotify" type="button" aria-label="Activar aviso al terminar">🔕 Aviso</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -862,7 +862,7 @@ function exerciseBlock(name="",sets=null){
 }
 const list=$("exerciseList");
 function addExercise(name="",sets=null){list.appendChild(exerciseBlock(name,sets));renumberEx();wireSetCompletion(list.lastElementChild)}
-function wireSetCompletion(scope){(scope||list).querySelectorAll(".set-row").forEach(row=>{if(row.dataset.completionBound)return;row.dataset.completionBound="1";row.addEventListener("input",()=>{const done=Number(row.querySelector(".weight").value)>0&&Number(row.querySelector(".reps").value)>0;const was=row.classList.contains("completed");row.classList.toggle("completed",done);row.dataset.completed=String(done);if(done&&!was){const c=$("setConfirm");c.classList.add("show");clearTimeout(window.__setConfirmTimer);window.__setConfirmTimer=setTimeout(()=>c.classList.remove("show"),1000);if(navigator.vibrate)window.__mgVibrate?.(20)}})})}
+function wireSetCompletion(scope){(scope||list).querySelectorAll(".set-row").forEach(row=>{if(row.dataset.completionBound)return;row.dataset.completionBound="1";row.addEventListener("input",()=>{const done=Number(row.querySelector(".weight").value)>0&&Number(row.querySelector(".reps").value)>0;const was=row.classList.contains("completed");row.classList.toggle("completed",done);row.dataset.completed=String(done);if(done&&!was&&navigator.vibrate)window.__mgVibrate?.(20)})})}
 function localDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
 function setEditMode(on){$("formTitle").textContent=on?"Editar entrenamiento":"Nuevo entrenamiento";$("saveWorkout").textContent=on?"Guardar cambios ✓":"Guardar entrenamiento ✓";$("cancelEdit").classList.toggle("hidden",!on)}
 const RKEY=KEY+"_routines",DKEY=KEY+"_draft";let dt;
@@ -1152,7 +1152,7 @@ function fmtT(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function restNotifyEnabled(){return localStorage.getItem(REST_NOTIFY_KEY)==="1"}
 function setRestNotifyUI(){const b=$("restNotify");if(!b)return;b.textContent=restNotifyEnabled()?"🔔 Aviso":"🔕 Aviso";b.classList.toggle("secondary",!restNotifyEnabled());b.setAttribute("aria-label",restNotifyEnabled()?"Desactivar aviso al terminar":"Activar aviso al terminar")}
 function enableRestNotifications(){
-  localStorage.setItem(REST_NOTIFY_KEY,"1");setRestNotifyUI();toast("Aviso al terminar activado: sonido y vibración cuando el temporizador finalice.");return true;
+  localStorage.setItem(REST_NOTIFY_KEY,"1");setRestNotifyUI();return true;
 }
 function playRestAlert(){
   try{const C=window.AudioContext||window.webkitAudioContext;if(C){const c=new C(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();setTimeout(()=>{o.frequency.value=660},140);setTimeout(()=>{o.stop();c.close()},300)}}catch(e){}
@@ -1206,7 +1206,7 @@ document.querySelectorAll("#rest [data-s]").forEach(b=>b.onclick=async()=>{
 $("restStop").onclick=stopRest;
 $("restNotify").onclick=async()=>{
   if(restNotifyEnabled()){
-    localStorage.setItem(REST_NOTIFY_KEY,"0");setRestNotifyUI();toast("Aviso al terminar desactivado.");
+    localStorage.setItem(REST_NOTIFY_KEY,"0");setRestNotifyUI();
   }else await enableRestNotifications();
 };
 setRestNotifyUI();

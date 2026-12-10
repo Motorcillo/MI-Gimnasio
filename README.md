@@ -98,3 +98,7 @@ Esta copia no puede demostrar la instalación PWA ni el funcionamiento offline d
 La aplicación no incorpora servidor ni sincronización entre dispositivos. Los datos se guardan localmente en el navegador/dispositivo. Si se borra el almacenamiento del navegador, se pierde el dispositivo o se desinstala sin conservar los datos, puede perderse información.
 
 La interfaz existente incluye **Exportar copia completa** e **Importar copia** en el área de historial. Exporta una copia periódica y guárdala fuera del teléfono. La importación existente añade sesiones que no reconoce como duplicadas y no está diseñada como sincronización en la nube.
+
+
+### Actualización visual v1.0.1
+Se han retirado los avisos emergentes verdes de activación/desactivación del aviso de descanso y el aviso inferior «Serie completada». Las funciones de aviso del temporizador y marcado de series se mantienen.
